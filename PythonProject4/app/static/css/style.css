@@ -1,0 +1,45 @@
+body {
+    background-color: #f4f6f8;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.navbar-brand {
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+.card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.progress {
+    height: 24px;
+    border-radius: 12px;
+    background-color: #e9ecef;
+}
+.progress-bar {
+    border-radius: 12px;
+}
+.badge {
+    padding: 0.4em 0.8em;
+    font-weight: 500;
+}
+footer {
+    margin-top: auto;
+    background-color: #ffffff;
+    border-top: 1px solid #dee2e6;
+}
+.btn-primary {
+    background-color: #4361ee;
+    border-color: #4361ee;
+}
+.btn-primary:hover {
+    background-color: #3a56d4;
+    border-color: #3a56d4;
+}

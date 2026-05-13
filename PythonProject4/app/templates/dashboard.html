@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h1 class="mb-2">Привет, {{ current_user.username }}! 👋</h1>
+        <p class="text-muted">Уровень {{ current_user.get_level() }} | XP: {{ current_user.xp }}</p>
+        <div class="progress">
+            <div class="progress-bar bg-success" role="progressbar" style="width: {{ current_user.get_progress_to_next_level() }}%"></div>
+        </div>
+    </div>
+    <div class="col-md-4 text-end">
+        <div class="card bg-light">
+            <div class="card-body">
+                <h5 class="card-title">💡 Мотивация дня</h5>
+                <blockquote class="blockquote mb-0">
+                    <p>"{{ quote.content }}"</p>
+                    <footer class="blockquote-footer">{{ quote.author }}</footer>
+                </blockquote>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Мои привычки</h2>
+    <a href="{{ url_for('main.new_habit') }}" class="btn btn-primary">+ Добавить привычку</a>
+</div>
+{% if stats_list %}
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+        {% for item in stats_list %}
+        <div class="col">
+            <div class="card h-100">
+                <div class="card-header d-flex justify-content-between bg-white">
+                    <span class="badge bg-secondary">{{ item.habit.category }}</span>
+                    <small class="text-muted">🔥 Streak: {{ item.stats.streak }}</small>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">{{ item.habit.title }}</h5>
+                    <p class="card-text text-muted small">{{ item.habit.description }}</p>
+                    <p class="text-muted small mb-3">Всего выполнено: {{ item.stats.total }}</p>
+                    <form action="{{ url_for('main.toggle_habit', id=item.habit.id) }}" method="POST">
+                        <button type="submit" class="btn btn-outline-success w-100">Отметить выполнение</button>
+                    </form>
+                </div>
+                <div class="card-footer bg-transparent border-top-0">
+                    <form action="{{ url_for('main.delete_habit', id=item.habit.id) }}" method="POST" onsubmit="return confirm('Удалить?');">
+                        <button type="submit" class="btn btn-sm btn-danger w-100">Удалить</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info text-center">
+        У вас пока нет привычек. <a href="{{ url_for('main.new_habit') }}">Создайте первую!</a>
+    </div>
+{% endif %}
+{% endblock %}
